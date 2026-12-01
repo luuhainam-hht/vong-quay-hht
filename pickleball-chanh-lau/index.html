@@ -264,7 +264,7 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.2rem); font-weight: 800; }
 .status { font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
 .status.final { background: var(--m0); color: var(--m0-ink); }
 .table-wrap { overflow-x: auto; background: var(--surface); border: 2px solid var(--ink); border-radius: var(--r); }
-table { width: 100%; border-collapse: collapse; min-width: 600px; font-variant-numeric: tabular-nums; }
+table { width: 100%; border-collapse: collapse; min-width: 640px; font-variant-numeric: tabular-nums; }
 th, td { padding: 12px 14px; text-align: right; white-space: nowrap; }
 th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; border-bottom: 2px solid var(--line); }
 td { border-bottom: 1px solid var(--line); font-weight: 600; }
@@ -277,6 +277,8 @@ td.rank small { display: block; font-family: var(--font-body); font-size: 11px; 
 .tcell b { display: block; }
 .tcell span { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
 .pos { color: var(--court); } .neg { color: var(--coral); }
+th.pts { color: var(--coral); }
+td.pts { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: var(--coral); background: var(--win-bg); }
 .rule-note { font-size: 13px; color: var(--muted); margin: 10px 2px 0; }
 
 /* Chung cuộc */
@@ -407,11 +409,11 @@ td.rank small { display: block; font-family: var(--font-body); font-size: 11px; 
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Hạng</th><th>Đội</th><th>Trận</th><th>Thắng</th><th>Thua</th><th>Điểm ghi</th><th>Điểm mất</th><th>Hiệu số</th></tr></thead>
+        <thead><tr><th>Hạng</th><th>Đội</th><th>Trận</th><th>Thắng</th><th>Thua</th><th>Ghi</th><th>Mất</th><th>Hiệu số</th><th class="pts">Điểm</th></tr></thead>
         <tbody id="standBody"></tbody>
       </table>
     </div>
-    <p class="rule-note">Xếp theo số trận thắng. Bằng nhau thì xét đối đầu, rồi đến hiệu số, rồi điểm ghi.</p>
+    <p class="rule-note">Tính điểm vòng tròn: thắng được 1 điểm, thua 0 điểm. Bằng điểm thì xét đối đầu, rồi hiệu số, rồi số điểm ghi được.</p>
   </section>
 
   <section id="bracketSec">
@@ -483,6 +485,8 @@ td.rank small { display: block; font-family: var(--font-body); font-size: 11px; 
     { id: 'final', label: 'Chung kết', n: 10, cls: 'm4', ph: ['Thắng bán kết 1', 'Thắng bán kết 2'] },
     { id: 'bronze', label: 'Tranh hạng 3', n: 9, cls: 'm3', ph: ['Thua bán kết 1', 'Thua bán kết 2'] }
   ];
+  // Vòng tròn tính điểm: thắng 1 điểm, thua 0 điểm
+  const WIN_PTS = 1, LOSS_PTS = 0;
   const ALL = GROUP.concat(KO);
   const blankScores = () => { const s = {}; ALL.forEach(m => s[m.id] = ['', '']); return s; };
   const DEFAULT_TEAMS = [
@@ -516,7 +520,7 @@ td.rank small { display: block; font-family: var(--font-body); font-size: 11px; 
   const META = {}; ALL.forEach(m => META[m.id] = m);
 
   function groupTable() {
-    const st = [0, 1, 2, 3].map(i => ({ i, p: 0, w: 0, l: 0, pf: 0, pa: 0 }));
+    const st = [0, 1, 2, 3].map(i => ({ i, p: 0, w: 0, l: 0, pf: 0, pa: 0, pts: 0 }));
     let done = 0;
     GROUP.forEach(g => {
       const r = result(g.id);
@@ -525,7 +529,7 @@ td.rank small { display: block; font-family: var(--font-body); font-size: 11px; 
       [0, 1].forEach(s => {
         const x = st[r.t[s]];
         x.p++; x.pf += r.s[s]; x.pa += r.s[1 - s];
-        if (r.t[s] === r.win) x.w++; else x.l++;
+        if (r.t[s] === r.win) { x.w++; x.pts += WIN_PTS; } else { x.l++; x.pts += LOSS_PTS; }
       });
     });
     const h2h = (x, y) => {
@@ -537,8 +541,8 @@ td.rank small { display: block; font-family: var(--font-body); font-size: 11px; 
     };
     const order = [0, 1, 2, 3].sort((x, y) => {
       const A = st[x], B = st[y];
-      if (A.w !== B.w) return B.w - A.w;
-      const tied = st.filter(z => z.w === A.w).length;
+      if (A.pts !== B.pts) return B.pts - A.pts;
+      const tied = st.filter(z => z.pts === A.pts).length;
       if (tied === 2) { const h = h2h(x, y); if (h) return h; }
       return ((B.pf - B.pa) - (A.pf - A.pa)) || (B.pf - A.pf) || (x - y);
     });
@@ -756,6 +760,7 @@ td.rank small { display: block; font-family: var(--font-body); font-size: 11px; 
       d.textContent = diff > 0 ? '+' + diff : String(diff);
       if (diff > 0) d.className = 'pos'; else if (diff < 0) d.className = 'neg';
       tr.appendChild(d);
+      const pt = document.createElement('td'); pt.className = 'pts'; pt.textContent = x.pts; tr.appendChild(pt);
       tb.appendChild(tr);
     });
     const s = $('#standStatus');
