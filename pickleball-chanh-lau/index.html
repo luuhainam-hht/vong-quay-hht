@@ -181,7 +181,7 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.2rem); font-weight: 800; }
 .confirm p { margin: 0; font-weight: 600; flex: 1 1 220px; }
 
 /* Vòng bảng: 3 lượt, mỗi lượt 2 trận */
-.rounds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.rounds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .round { display: grid; gap: 12px; align-content: start; min-width: 0; }
 .round h3 { font-size: 1.15rem; font-weight: 800; display: flex; align-items: baseline; gap: 8px; }
 .round h3 span { font-family: var(--font-body); font-size: 12px; font-weight: 600; color: var(--muted); }
@@ -350,12 +350,12 @@ body.viewer .score:read-only:not(:disabled) { border-style: solid; background: v
 <header class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">Giải giao hữu · 4 đội · 10 trận · Tháng 12/2026</p>
+      <p class="eyebrow">Giải giao hữu · 4 đội · 8 trận · Tháng 12/2026</p>
       <h1><span class="brand-top">Pickleball Tranh Cúp</span><span class="brand-main">Nồi Lẩu</span><span class="brand-badge">HHT</span></h1>
-      <p class="lede">Vòng bảng đánh vòng tròn, đội nào cũng gặp đủ 3 đội còn lại. Xong vòng bảng, Nhất gặp Tư, Nhì gặp Ba ở bán kết. Thắng chung kết là ôm cúp, về bét thì rửa nồi lẩu.</p>
+      <p class="lede">Vòng bảng 4 trận, chia 2 lượt, mỗi lượt đội nào cũng đánh một trận. Xong vòng bảng, Nhất gặp Tư, Nhì gặp Ba ở bán kết. Thắng chung kết là ôm cúp, về bét thì rửa nồi lẩu.</p>
       <div class="chips">
         <span class="chip">Chạm 11, hơn 2 điểm</span>
-        <span class="chip">6 trận vòng bảng + 4 trận loại trực tiếp</span>
+        <span class="chip">4 trận vòng bảng + 4 trận loại trực tiếp</span>
         <span class="chip">Hạng 4 rửa nồi lẩu 🍲</span>
       </div>
     </div>
@@ -425,7 +425,7 @@ body.viewer .score:read-only:not(:disabled) { border-style: solid; background: v
   <section id="draw">
     <div class="sec-head">
       <div><span class="step">Bước 2</span><h2>Bốc thăm lịch đấu</h2></div>
-      <p class="hint">Máy bốc ngẫu nhiên 2 cặp mở màn. Các lượt sau tự xếp để đội nào cũng gặp đủ 3 đội còn lại.</p>
+      <p class="hint">Máy bốc ngẫu nhiên 2 cặp mở màn. Lượt 2 tự xếp để mỗi đội gặp thêm một đối thủ mới.</p>
     </div>
     <div class="draw-box">
       <div class="pairs">
@@ -444,8 +444,8 @@ body.viewer .score:read-only:not(:disabled) { border-style: solid; background: v
 
   <section id="group">
     <div class="sec-head">
-      <div><span class="step">Bước 3</span><h2>Vòng bảng · đánh vòng tròn</h2></div>
-      <p class="hint" id="gProgress">0/6 trận đã xong</p>
+      <div><span class="step">Bước 3</span><h2>Vòng bảng · 4 trận</h2></div>
+      <p class="hint" id="gProgress">0/4 trận đã xong</p>
     </div>
     <div class="rounds" id="rounds"></div>
 
@@ -459,7 +459,7 @@ body.viewer .score:read-only:not(:disabled) { border-style: solid; background: v
         <tbody id="standBody"></tbody>
       </table>
     </div>
-    <p class="rule-note">Tính điểm vòng tròn: thắng được 1 điểm, thua 0 điểm. Bằng điểm thì xét đối đầu, rồi hiệu số, rồi số điểm ghi được.</p>
+    <p class="rule-note">Tính điểm vòng bảng: mỗi đội đánh 2 trận, thắng được 1 điểm, thua 0 điểm. Bằng điểm thì xét đối đầu, rồi hiệu số, rồi số điểm ghi được.</p>
   </section>
 
   <section id="bracketSec">
@@ -468,10 +468,10 @@ body.viewer .score:read-only:not(:disabled) { border-style: solid; background: v
       <p class="hint" id="koProgress">0/4 trận đã xong</p>
     </div>
     <div class="legend">
-      <span><i style="background: var(--m1)"></i>Trận 7 · Bán kết 1: Nhất gặp Tư</span>
-      <span><i style="background: var(--m2)"></i>Trận 8 · Bán kết 2: Nhì gặp Ba</span>
-      <span><i style="background: var(--m3)"></i>Trận 9 · Tranh hạng 3</span>
-      <span><i style="background: var(--m4)"></i>Trận 10 · Chung kết</span>
+      <span><i style="background: var(--m1)"></i>Trận 5 · Bán kết 1: Nhất gặp Tư</span>
+      <span><i style="background: var(--m2)"></i>Trận 6 · Bán kết 2: Nhì gặp Ba</span>
+      <span><i style="background: var(--m3)"></i>Trận 7 · Tranh hạng 3</span>
+      <span><i style="background: var(--m4)"></i>Trận 8 · Chung kết</span>
     </div>
     <div class="bracket" id="bracket">
       <div class="cup" id="cup">
@@ -525,19 +525,18 @@ body.viewer .score:read-only:not(:disabled) { border-style: solid; background: v
   const SITE = 'https://luuhainam-hht.github.io/vong-quay-hht/pickleball-chanh-lau/';
   const hashPin = (s) => { let h = 2166136261; for (const ch of s.trim().toLowerCase()) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };
   const COLORS = ['var(--ball)', 'var(--coral)', 'var(--court)', 'var(--violet)'];
-  // Vòng tròn 4 đội: a, b là vị trí bốc thăm (0-3). Mỗi lượt 2 trận, 3 lượt là ai cũng gặp nhau.
+  // Vòng bảng 4 trận: a, b là vị trí bốc thăm (0-3). 2 lượt, mỗi lượt mỗi đội đánh 1 trận.
   const GROUP = [
     { id: 'g1', a: 0, b: 1, r: 1, n: 1 }, { id: 'g2', a: 2, b: 3, r: 1, n: 2 },
-    { id: 'g3', a: 0, b: 2, r: 2, n: 3 }, { id: 'g4', a: 1, b: 3, r: 2, n: 4 },
-    { id: 'g5', a: 0, b: 3, r: 3, n: 5 }, { id: 'g6', a: 1, b: 2, r: 3, n: 6 }
+    { id: 'g3', a: 0, b: 2, r: 2, n: 3 }, { id: 'g4', a: 1, b: 3, r: 2, n: 4 }
   ].map(g => Object.assign(g, { label: 'Vòng bảng', cls: 'm0', ph: ['Chờ bốc thăm', 'Chờ bốc thăm'] }));
   const KO = [
-    { id: 'sf1', label: 'Bán kết 1', n: 7, cls: 'm1', ph: ['Nhất vòng bảng', 'Hạng 4 vòng bảng'] },
-    { id: 'sf2', label: 'Bán kết 2', n: 8, cls: 'm2', ph: ['Nhì vòng bảng', 'Hạng 3 vòng bảng'] },
-    { id: 'final', label: 'Chung kết', n: 10, cls: 'm4', ph: ['Thắng bán kết 1', 'Thắng bán kết 2'] },
-    { id: 'bronze', label: 'Tranh hạng 3', n: 9, cls: 'm3', ph: ['Thua bán kết 1', 'Thua bán kết 2'] }
+    { id: 'sf1', label: 'Bán kết 1', n: 5, cls: 'm1', ph: ['Nhất vòng bảng', 'Hạng 4 vòng bảng'] },
+    { id: 'sf2', label: 'Bán kết 2', n: 6, cls: 'm2', ph: ['Nhì vòng bảng', 'Hạng 3 vòng bảng'] },
+    { id: 'final', label: 'Chung kết', n: 8, cls: 'm4', ph: ['Thắng bán kết 1', 'Thắng bán kết 2'] },
+    { id: 'bronze', label: 'Tranh hạng 3', n: 7, cls: 'm3', ph: ['Thua bán kết 1', 'Thua bán kết 2'] }
   ];
-  // Vòng tròn tính điểm: thắng 1 điểm, thua 0 điểm
+  // Vòng bảng tính điểm: thắng 1 điểm, thua 0 điểm
   const WIN_PTS = 1, LOSS_PTS = 0;
   const ALL = GROUP.concat(KO);
   const blankScores = () => { const s = {}; ALL.forEach(m => s[m.id] = ['', '']); return s; };
@@ -555,7 +554,7 @@ body.viewer .score:read-only:not(:disabled) { border-style: solid; background: v
 
   // Gói kết quả vào link: tên đội, bốc thăm, tỉ số, thời điểm gửi
   function encodeSnap() {
-    const o = { v: 1, at: Date.now(), t: state.teams.map(t => [t.p1 || '', t.p2 || '', t.emoji]), d: state.draw, s: ALL.map(m => state.scores[m.id]) };
+    const o = { v: 2, at: Date.now(), t: state.teams.map(t => [t.p1 || '', t.p2 || '', t.emoji]), d: state.draw, s: ALL.map(m => state.scores[m.id]) };
     const bytes = new TextEncoder().encode(JSON.stringify(o));
     let bin = ''; bytes.forEach(b => { bin += String.fromCharCode(b); });
     return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -564,7 +563,7 @@ body.viewer .score:read-only:not(:disabled) { border-style: solid; background: v
     try {
       const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/'));
       const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
-      if (!o || o.v !== 1 || !Array.isArray(o.t) || o.t.length !== 4 || !Array.isArray(o.s) || o.s.length !== ALL.length) return null;
+      if (!o || o.v !== 2 || !Array.isArray(o.t) || o.t.length !== 4 || !Array.isArray(o.s) || o.s.length !== ALL.length) return null;
       const cell = (v) => /^\d{0,2}$/.test(String(v == null ? '' : v)) ? String(v == null ? '' : v) : '';
       const draw = Array.isArray(o.d) && o.d.length === 4 && [...o.d].sort().join() === '0,1,2,3' ? o.d.map(Number) : null;
       const scores = {}; ALL.forEach((m, k) => { const p = Array.isArray(o.s[k]) ? o.s[k] : []; scores[m.id] = [cell(p[0]), cell(p[1])]; });
@@ -662,7 +661,7 @@ body.viewer .score:read-only:not(:disabled) { border-style: solid; background: v
   function quip(id, r) {
     if (!state.draw) return 'Bốc thăm xong mới biết ai đấu ai.';
     if (!r.ready) {
-      if (id === 'sf1' || id === 'sf2') return 'Chờ đánh xong 6 trận vòng bảng...';
+      if (id === 'sf1' || id === 'sf2') return 'Chờ đánh xong 4 trận vòng bảng...';
       return id === 'final' ? 'Chờ hai đội thắng bán kết...' : 'Chờ kết quả bán kết...';
     }
     if (r.tie) return 'Hòa à? Pickleball không có hòa đâu nha 😅';
@@ -740,10 +739,10 @@ body.viewer .score:read-only:not(:disabled) { border-style: solid; background: v
 
   function buildMatches() {
     const rounds = $('#rounds');
-    [1, 2, 3].forEach(r => {
+    [1, 2].forEach(r => {
       const col = document.createElement('div');
       col.className = 'round';
-      col.innerHTML = '<h3>Lượt ' + r + ' <span>' + (r === 1 ? 'Trận 1 & 2' : r === 2 ? 'Trận 3 & 4' : 'Trận 5 & 6') + '</span></h3>';
+      col.innerHTML = '<h3>Lượt ' + r + ' <span>' + (r === 1 ? 'Trận 1 & 2' : 'Trận 3 & 4') + '</span></h3>';
       GROUP.filter(g => g.r === r).forEach(g => col.appendChild(makeCard(g)));
       rounds.appendChild(col);
     });
@@ -778,7 +777,7 @@ body.viewer .score:read-only:not(:disabled) { border-style: solid; background: v
       q.textContent = quip(m.id, r);
       q.classList.toggle('warn', r.warn || r.tie);
     });
-    $('#gProgress').textContent = gDone + '/6 trận đã xong';
+    $('#gProgress').textContent = gDone + '/' + GROUP.length + ' trận đã xong';
     $('#koProgress').textContent = koDone + '/4 trận đã xong';
     $('.conn.l').classList.toggle('lit', result('sf1').done);
     $('.conn.r').classList.toggle('lit', result('sf2').done);
@@ -786,7 +785,7 @@ body.viewer .score:read-only:not(:disabled) { border-style: solid; background: v
     // Thanh 5 bước: xong thì tô xanh, bước đang làm tô vàng chanh
     const namesOk = state.teams.every(t => (t.p1 || '').trim() && (t.p2 || '').trim());
     const doneMap = {
-      teams: namesOk, draw: !!state.draw, group: gDone === 6,
+      teams: namesOk, draw: !!state.draw, group: gDone === GROUP.length,
       bracketSec: result('final').done, final: result('final').done && result('bronze').done
     };
     let nowSet = false;
@@ -843,7 +842,7 @@ body.viewer .score:read-only:not(:disabled) { border-style: solid; background: v
       tb.appendChild(tr);
     });
     const s = $('#standStatus');
-    s.textContent = G.done ? 'Đã chốt · vào bán kết' : 'Tạm tính · ' + G.count + '/6 trận';
+    s.textContent = G.done ? 'Đã chốt · vào bán kết' : 'Tạm tính · ' + G.count + '/' + GROUP.length + ' trận';
     s.classList.toggle('final', G.done);
   }
 
