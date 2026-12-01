@@ -319,6 +319,26 @@ td.pts { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; 
 @media (max-width: 420px) {
   .podium { grid-template-columns: minmax(0, 1fr); }
 }
+/* Tài khoản: BTC sửa được, khán giả chỉ xem */
+.acct { margin: 18px 0 4px; background: var(--surface); border: 2px solid var(--ink); border-radius: var(--r); box-shadow: 3px 3px 0 var(--hard-shadow); padding: 12px 14px; display: grid; gap: 12px; }
+.acct-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.acct-badge { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; padding: 4px 14px; border-radius: 999px; background: var(--surface-2); border: 2px solid var(--line); white-space: nowrap; }
+.acct.admin .acct-badge { background: var(--ball); color: var(--ball-ink); border-color: var(--hard-shadow); }
+.acct-msg { margin: 0; flex: 1 1 220px; color: var(--muted); font-size: 14px; }
+.acct-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.login, .share-out { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; border-top: 2px dashed var(--line); padding-top: 12px; }
+.login label { font-weight: 700; }
+.pin, .share-link { flex: 1 1 180px; min-width: 0; height: 40px; border: 2px solid var(--ink); border-radius: 10px; padding: 0 12px; background: var(--bg); color: var(--ink); font: inherit; }
+.pin:focus, .share-link:focus { outline: 3px solid var(--ball); outline-offset: 1px; }
+.login-err { margin: 0; flex: 1 1 100%; color: var(--coral); font-weight: 600; font-size: 14px; }
+.login-err:empty { display: none; }
+.share-out p { margin: 0; flex: 1 1 100%; color: var(--muted); font-size: 14px; }
+.view-note { margin: 0; font-weight: 700; color: var(--muted); }
+body:not(.viewer) .viewer-only, body.viewer .admin-only { display: none !important; }
+body.viewer .field { cursor: default; }
+body.viewer .field:hover, body.viewer .field:focus { border-bottom-color: transparent; }
+body.viewer .score { cursor: default; }
+body.viewer .score:read-only:not(:disabled) { border-style: solid; background: var(--surface); }
 @media (prefers-reduced-motion: reduce) {
   .hero-art .steam path, .hero-art .lemon, .slot.pop, .cup.won svg { animation: none; }
   .btn, .row { transition: none; }
@@ -369,10 +389,35 @@ td.pts { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; 
 </nav>
 
 <main class="wrap">
+  <div class="acct" id="acct">
+    <div class="acct-top">
+      <span class="acct-badge" id="acctBadge">👀 Khán giả</span>
+      <p class="acct-msg" id="acctMsg">Chỉ xem, không sửa được tên, bốc thăm hay tỉ số.</p>
+      <div class="acct-btns">
+        <button class="btn small" id="loginBtn" type="button">🔑 Đăng nhập BTC</button>
+        <button class="btn small danger" id="shareBtn" type="button" hidden>📤 Gửi link cho khán giả</button>
+        <button class="btn small" id="logoutBtn" type="button" hidden>Đăng xuất</button>
+        <button class="btn small" id="mineBtn" type="button" hidden>Về bản của tôi</button>
+      </div>
+    </div>
+    <form class="login" id="loginForm" hidden>
+      <label for="pin">Mã Ban tổ chức</label>
+      <input class="pin" id="pin" type="password" autocomplete="current-password" placeholder="Nhập mã" maxlength="40">
+      <button class="btn small danger" type="submit">Vào</button>
+      <button class="btn small" type="button" id="loginCancel">Thôi</button>
+      <p class="login-err" id="loginErr" role="alert"></p>
+    </form>
+    <div class="share-out" id="shareOut" hidden>
+      <input class="share-link" id="shareLink" readonly aria-label="Link xem cho khán giả">
+      <button class="btn small" id="copyBtn" type="button">Chép link</button>
+      <p id="shareMsg">Gửi link này qua Zalo. Ai mở link cũng chỉ xem được, không sửa được.</p>
+    </div>
+  </div>
+
   <section id="teams">
     <div class="sec-head">
       <div><span class="step">Bước 1</span><h2>Các đội</h2></div>
-      <p class="hint">Gõ tên từng người. Hai người trong cùng một ô là một đội.</p>
+      <p class="hint"><span class="admin-only">Gõ tên từng người. Hai người trong cùng một ô là một đội.</span><span class="viewer-only">Hai người trong cùng một ô là một đội.</span></p>
     </div>
     <div class="teams" id="teamGrid"></div>
   </section>
@@ -387,8 +432,9 @@ td.pts { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; 
         <div class="pair"><span class="lab">Trận 1</span><div class="slot" id="slot0">?</div><span class="vs">VS</span><div class="slot" id="slot1">?</div></div>
         <div class="pair"><span class="lab">Trận 2</span><div class="slot" id="slot2">?</div><span class="vs">VS</span><div class="slot" id="slot3">?</div></div>
       </div>
-      <button class="btn big" id="drawBtn" type="button">🎲 Bốc thăm ngay!</button>
-      <div class="confirm" id="drawConfirm" hidden>
+      <button class="btn big admin-only" id="drawBtn" type="button">🎲 Bốc thăm ngay!</button>
+      <p class="viewer-only view-note" id="drawNote">🔒 Chỉ Ban tổ chức được bốc thăm.</p>
+      <div class="confirm admin-only" id="drawConfirm" hidden>
         <p>Bốc lại sẽ xóa hết tỉ số đã nhập. Chắc chưa?</p>
         <button class="btn small danger" id="drawYes" type="button">Bốc lại</button>
         <button class="btn small" id="drawNo" type="button">Thôi</button>
@@ -456,9 +502,10 @@ td.pts { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; 
     </div>
     <div class="podium" id="podium"></div>
     <div class="foot">
-      <span>Kết quả được lưu trên máy này. Mở lại trang vẫn còn.</span>
-      <button class="btn small" id="resetBtn" type="button">Xóa kết quả, làm lại từ đầu</button>
-      <div class="confirm" id="resetConfirm" hidden>
+      <span class="admin-only">Kết quả được lưu trên máy này. Bấm "Gửi link cho khán giả" để mọi người xem.</span>
+      <span class="viewer-only">Chế độ khán giả: chỉ xem. Muốn xem tỉ số mới nhất thì xin BTC gửi link mới.</span>
+      <button class="btn small admin-only" id="resetBtn" type="button">Xóa kết quả, làm lại từ đầu</button>
+      <div class="confirm admin-only" id="resetConfirm" hidden>
         <p>Xóa toàn bộ bốc thăm và tỉ số? Tên các đội vẫn giữ nguyên.</p>
         <button class="btn small danger" id="resetYes" type="button">Xóa hết</button>
         <button class="btn small" id="resetNo" type="button">Thôi</button>
@@ -472,6 +519,11 @@ td.pts { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; 
 (function () {
   const KEY = 'pickleball-cup-vui-ve-v2';
   const OLD_KEY = 'pickleball-cup-vui-ve-v1';
+  const ROLE_KEY = 'pickleball-cup-role-v1';
+  // Mã BTC chỉ lưu dạng băm. Đổi mã: tính lại băm bằng hashPin().
+  const PIN_HASH = 'tx65ez';
+  const SITE = 'https://luuhainam-hht.github.io/vong-quay-hht/pickleball-chanh-lau/';
+  const hashPin = (s) => { let h = 2166136261; for (const ch of s.trim().toLowerCase()) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };
   const COLORS = ['var(--ball)', 'var(--coral)', 'var(--court)', 'var(--violet)'];
   // Vòng tròn 4 đội: a, b là vị trí bốc thăm (0-3). Mỗi lượt 2 trận, 3 lượt là ai cũng gặp nhau.
   const GROUP = [
@@ -498,6 +550,28 @@ td.pts { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s) => document.querySelector(s);
   let state, drawing = false, lastChamp = undefined;
+  let isAdmin = false, snap = null; // snap: bản kết quả BTC gửi qua link (#xem=...), chỉ xem
+  const canEdit = () => isAdmin && !snap;
+
+  // Gói kết quả vào link: tên đội, bốc thăm, tỉ số, thời điểm gửi
+  function encodeSnap() {
+    const o = { v: 1, at: Date.now(), t: state.teams.map(t => [t.p1 || '', t.p2 || '', t.emoji]), d: state.draw, s: ALL.map(m => state.scores[m.id]) };
+    const bytes = new TextEncoder().encode(JSON.stringify(o));
+    let bin = ''; bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function decodeSnap(str) {
+    try {
+      const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/'));
+      const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+      if (!o || o.v !== 1 || !Array.isArray(o.t) || o.t.length !== 4 || !Array.isArray(o.s) || o.s.length !== ALL.length) return null;
+      const cell = (v) => /^\d{0,2}$/.test(String(v == null ? '' : v)) ? String(v == null ? '' : v) : '';
+      const draw = Array.isArray(o.d) && o.d.length === 4 && [...o.d].sort().join() === '0,1,2,3' ? o.d.map(Number) : null;
+      const scores = {}; ALL.forEach((m, k) => { const p = Array.isArray(o.s[k]) ? o.s[k] : []; scores[m.id] = [cell(p[0]), cell(p[1])]; });
+      const teams = o.t.map((t, i) => ({ p1: String(t[0] || '').slice(0, 24), p2: String(t[1] || '').slice(0, 24), emoji: String(t[2] || DEFAULT_TEAMS[i].emoji).slice(0, 8) }));
+      return { at: Number(o.at) || 0, state: { teams, draw, scores, pairs: {} } };
+    } catch (e) { return null; }
+  }
 
   function load() {
     try {
@@ -511,7 +585,7 @@ td.pts { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; 
     } catch (e) {}
     return { teams, draw: null, scores: blankScores(), pairs: {} };
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function save() { if (snap) return; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
   // Tên hiển thị của đội = tên hai người chơi
   const label = (i) => 'Đội ' + (i + 1);
@@ -632,7 +706,10 @@ td.pts { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; 
       ['p1', 'p2'].forEach(f => {
         const inp = card.querySelector('#t' + i + '-' + f);
         inp.value = t[f] || '';
-        inp.addEventListener('input', () => { state.teams[i][f] = inp.value; update(); });
+        inp.addEventListener('input', () => {
+          if (!canEdit()) { inp.value = state.teams[i][f] || ''; return; }
+          state.teams[i][f] = inp.value; update();
+        });
       });
       g.appendChild(card);
     });
@@ -652,6 +729,7 @@ td.pts { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; 
     [0, 1].forEach(s => {
       const inp = a.querySelector('#' + m.id + '-' + s);
       inp.addEventListener('input', () => {
+        if (!canEdit()) { inp.value = state.scores[m.id][s]; return; }
         inp.value = inp.value.replace(/\D/g, '').slice(0, 2);
         state.scores[m.id][s] = inp.value;
         update();
@@ -692,6 +770,7 @@ td.pts { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; 
         row.classList.toggle('lose', r.done && i === r.lose);
         const inp = row.querySelector('.score');
         inp.disabled = !r.ready;
+        inp.readOnly = !canEdit();
         if (document.activeElement !== inp) inp.value = state.scores[m.id][s];
         inp.setAttribute('aria-label', 'Tỉ số ' + (i == null ? m.ph[s] : nick(i)) + ', trận ' + m.n);
       });
@@ -825,7 +904,7 @@ td.pts { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; 
   const anyScore = () => Object.values(state.scores).some(p => p[0] !== '' || p[1] !== '');
 
   async function doDraw() {
-    if (drawing) return;
+    if (drawing || !canEdit()) return;
     $('#drawConfirm').hidden = true;
     drawing = true;
     const btn = $('#drawBtn');
@@ -871,23 +950,107 @@ td.pts { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; 
     })();
   }
 
+  // Hiện đúng quyền: BTC sửa được, khán giả chỉ xem
+  function applyRole() {
+    const edit = canEdit();
+    document.body.classList.toggle('viewer', !edit);
+    $('#acct').classList.toggle('admin', edit);
+    $('#acctBadge').textContent = edit ? '🛠 Ban tổ chức' : '👀 Khán giả';
+    let msg = edit ? 'Bạn đang sửa được tên, bốc thăm và tỉ số. Xong thì bấm gửi link cho mọi người xem.'
+      : 'Chỉ xem, không sửa được tên, bốc thăm hay tỉ số.';
+    if (snap) {
+      const d = new Date(snap.at), p = (n) => String(n).padStart(2, '0');
+      msg = 'Kết quả BTC gửi lúc ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ' ngày ' + p(d.getDate()) + '/' + p(d.getMonth() + 1) + '. Chỉ xem, không sửa được.';
+    }
+    $('#acctMsg').textContent = msg;
+    $('#loginBtn').hidden = edit || !!snap;
+    $('#shareBtn').hidden = !edit;
+    $('#logoutBtn').hidden = !edit;
+    $('#mineBtn').hidden = !snap;
+    $('#loginForm').hidden = true;
+    if (!edit) { $('#shareOut').hidden = true; $('#drawConfirm').hidden = true; $('#resetConfirm').hidden = true; }
+    document.querySelectorAll('#teamGrid .field').forEach(inp => { inp.readOnly = !edit; });
+    $('#drawNote').textContent = state.draw ? '🔒 Đã bốc thăm. Chỉ Ban tổ chức được bốc lại.' : '🔒 Chỉ Ban tổ chức được bốc thăm.';
+    update();
+  }
+
+  function shareUrl() {
+    const base = /github\.io$/.test(location.hostname) ? location.origin + location.pathname : SITE;
+    return base + '#xem=' + encodeSnap();
+  }
+  async function share() {
+    const url = shareUrl();
+    $('#shareLink').value = url;
+    $('#shareOut').hidden = false;
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    if (touch && navigator.share) {
+      try { await navigator.share({ title: document.title, text: 'Xem kết quả giải Pickleball Tranh Cúp Nồi Lẩu HHT', url }); $('#shareMsg').textContent = 'Đã mở khung chia sẻ. Ai mở link cũng chỉ xem được, không sửa được.'; return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    copyLink();
+  }
+  async function copyLink() {
+    const inp = $('#shareLink');
+    try { await navigator.clipboard.writeText(inp.value); $('#shareMsg').textContent = '✓ Đã chép link. Dán vào Zalo gửi mọi người nhé. Ai mở link cũng chỉ xem được, không sửa được.'; }
+    catch (e) { inp.focus(); inp.select(); $('#shareMsg').textContent = 'Chép link trong ô này rồi gửi qua Zalo. Ai mở link cũng chỉ xem được.'; }
+  }
+
   function start() {
-    state = load();
+    const m = location.hash.match(/^#xem=([A-Za-z0-9_-]+)$/);
+    if (m) snap = decodeSnap(m[1]);
+    state = snap ? snap.state : load();
+    try { isAdmin = localStorage.getItem(ROLE_KEY) === PIN_HASH; } catch (e) {}
     buildTeams();
     buildMatches();
     $('#drawBtn').addEventListener('click', () => {
+      if (!canEdit()) return;
       if (state.draw && anyScore()) { $('#drawConfirm').hidden = false; $('#drawYes').focus(); }
       else doDraw();
     });
     $('#drawYes').addEventListener('click', doDraw);
     $('#drawNo').addEventListener('click', () => { $('#drawConfirm').hidden = true; });
-    $('#resetBtn').addEventListener('click', () => { $('#resetConfirm').hidden = false; $('#resetYes').focus(); });
+    $('#resetBtn').addEventListener('click', () => { if (!canEdit()) return; $('#resetConfirm').hidden = false; $('#resetYes').focus(); });
     $('#resetNo').addEventListener('click', () => { $('#resetConfirm').hidden = true; });
     $('#resetYes').addEventListener('click', () => {
+      if (!canEdit()) return;
       state.draw = null; state.scores = blankScores(); state.pairs = {};
-      $('#resetConfirm').hidden = true; update();
+      $('#resetConfirm').hidden = true; applyRole();
     });
-    update();
+
+    // Đăng nhập / đăng xuất BTC
+    $('#loginBtn').addEventListener('click', () => { $('#loginForm').hidden = false; $('#loginErr').textContent = ''; $('#pin').value = ''; $('#pin').focus(); });
+    $('#loginCancel').addEventListener('click', () => { $('#loginForm').hidden = true; });
+    $('#loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (hashPin($('#pin').value) !== PIN_HASH) { $('#loginErr').textContent = 'Sai mã rồi. Hỏi lại Ban tổ chức nha.'; $('#pin').select(); return; }
+      isAdmin = true;
+      try { localStorage.setItem(ROLE_KEY, PIN_HASH); } catch (err) {}
+      $('#pin').value = '';
+      applyRole();
+    });
+    $('#logoutBtn').addEventListener('click', () => {
+      isAdmin = false;
+      try { localStorage.removeItem(ROLE_KEY); } catch (err) {}
+      applyRole();
+    });
+    $('#shareBtn').addEventListener('click', share);
+    $('#copyBtn').addEventListener('click', copyLink);
+    $('#mineBtn').addEventListener('click', () => {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+      location.reload();
+    });
+    // Mở link xem mới khi trang đang mở thì tải lại
+    window.addEventListener('hashchange', () => { if (/^#xem=/.test(location.hash)) location.reload(); });
+    // Thanh các bước: cuộn tới mục mà không đổi link (giữ nguyên link xem)
+    $('#stepsNav').addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const t = document.getElementById(a.getAttribute('href').slice(1));
+      if (!t) return;
+      e.preventDefault();
+      t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+    applyRole();
   }
   start();
 })();
