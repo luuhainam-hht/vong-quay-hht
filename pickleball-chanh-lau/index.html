@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pickleball Cúp Chanh Lẩu Mini HT</title>
+<title>Pickleball Tranh Cúp Nồi Lẩu HHT</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Pacifico&display=swap">
 <style>
-/* Layout: hero vàng chanh như mặt bàn lẩu (nồi lẩu + lát chanh), thanh 5 bước dính trên cùng, bên dưới là cột 1080px: đội → bốc thăm → vòng bảng → nhánh cúp → chung cuộc */
+/* Layout: hero vàng như bàn lẩu (nồi lẩu HHT + lát chanh), thanh 5 bước dính trên cùng, bên dưới là cột 1080px: đội → bốc thăm → vòng bảng → nhánh cúp → chung cuộc */
 :root {
   --bg: #F7FBEA;
   --surface: #FFFFFF;
@@ -329,7 +329,7 @@ td.rank small { display: block; font-family: var(--font-body); font-size: 11px; 
   <div class="wrap">
     <div>
       <p class="eyebrow">Giải giao hữu · 4 đội · 10 trận · Tháng 12/2026</p>
-      <h1><span class="brand-top">Pickleball Cúp</span><span class="brand-main">Chanh Lẩu</span><span class="brand-badge">Mini HT</span></h1>
+      <h1><span class="brand-top">Pickleball Tranh Cúp</span><span class="brand-main">Nồi Lẩu</span><span class="brand-badge">HHT</span></h1>
       <p class="lede">Vòng bảng đánh vòng tròn, đội nào cũng gặp đủ 3 đội còn lại. Xong vòng bảng, Nhất gặp Tư, Nhì gặp Ba ở bán kết. Thắng chung kết là ôm cúp, về bét thì rửa nồi lẩu.</p>
       <div class="chips">
         <span class="chip">Chạm 11, hơn 2 điểm</span>
@@ -351,7 +351,7 @@ td.rank small { display: block; font-family: var(--font-body); font-size: 11px; 
         <g class="lemon two"><circle cx="136" cy="99" r="12" fill="#FFE14D" stroke="#E8C21A" stroke-width="4"/>
           <path d="M136 90v18M127 99h18M130 93l12 12M142 93l-12 12" stroke="#FFF6C4" stroke-width="2"/></g>
         <circle cx="112" cy="88" r="5" fill="#3D8B2E"/><circle cx="60" cy="100" r="4" fill="#3D8B2E"/><circle cx="160" cy="92" r="4" fill="#3D8B2E"/>
-        <text x="110" y="156" text-anchor="middle" font-family="Baloo 2, Trebuchet MS, sans-serif" font-weight="800" font-size="34" fill="#FFE14D">HT</text>
+        <text x="110" y="156" text-anchor="middle" font-family="Baloo 2, Trebuchet MS, sans-serif" font-weight="800" font-size="28" fill="#FFE14D">HHT</text>
       </svg>
     </div>
   </div>
@@ -489,7 +489,7 @@ td.rank small { display: block; font-family: var(--font-body); font-size: 11px; 
     { p1: 'Lan Hương', p2: 'Hải Nam', emoji: '🦖' },
     { p1: 'Hữu Đức', p2: 'Bích Loan', emoji: '🐯' },
     { p1: 'Bích Loan', p2: 'Quang Huy', emoji: '🦄' },
-    { p1: 'Thành Trung', p2: 'Hà Huyền', emoji: '🐙' }
+    { p1: 'Thành Chung', p2: 'Hà Huyền', emoji: '🐙' }
   ];
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s) => document.querySelector(s);
@@ -498,7 +498,7 @@ td.rank small { display: block; font-family: var(--font-body); font-size: 11px; 
   function load() {
     try {
       const s = JSON.parse(localStorage.getItem(KEY));
-      if (s && Array.isArray(s.teams) && s.teams.length === 4 && s.scores && s.scores.g1) { s.pairs = s.pairs || {}; return s; }
+      if (s && Array.isArray(s.teams) && s.teams.length === 4 && s.scores && s.scores.g1) { s.pairs = s.pairs || {}; s.teams.forEach(t => { if (t.p1 === 'Thành Trung') t.p1 = 'Thành Chung'; }); return s; }
     } catch (e) {}
     let teams = JSON.parse(JSON.stringify(DEFAULT_TEAMS));
     try {
