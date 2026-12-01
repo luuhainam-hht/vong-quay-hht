@@ -488,7 +488,7 @@ td.rank small { display: block; font-family: var(--font-body); font-size: 11px; 
   const DEFAULT_TEAMS = [
     { p1: 'Lan Hương', p2: 'Hải Nam', emoji: '🦖' },
     { p1: 'Hữu Đức', p2: 'Bích Loan', emoji: '🐯' },
-    { p1: 'Bích Loan', p2: 'Quang Huy', emoji: '🦄' },
+    { p1: 'Cẩm Sương', p2: 'Quang Huy', emoji: '🦄' },
     { p1: 'Thành Chung', p2: 'Hà Huyền', emoji: '🐙' }
   ];
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -498,7 +498,7 @@ td.rank small { display: block; font-family: var(--font-body); font-size: 11px; 
   function load() {
     try {
       const s = JSON.parse(localStorage.getItem(KEY));
-      if (s && Array.isArray(s.teams) && s.teams.length === 4 && s.scores && s.scores.g1) { s.pairs = s.pairs || {}; s.teams.forEach(t => { if (t.p1 === 'Thành Trung') t.p1 = 'Thành Chung'; }); return s; }
+      if (s && Array.isArray(s.teams) && s.teams.length === 4 && s.scores && s.scores.g1) { s.pairs = s.pairs || {}; s.teams.forEach(t => { if (t.p1 === 'Thành Trung') t.p1 = 'Thành Chung'; if (t.p1 === 'Bích Loan' && t.p2 === 'Quang Huy') t.p1 = 'Cẩm Sương'; }); return s; }
     } catch (e) {}
     let teams = JSON.parse(JSON.stringify(DEFAULT_TEAMS));
     try {
